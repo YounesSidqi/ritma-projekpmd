@@ -1,0 +1,16 @@
+name: Test Self-Hosted Runner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-runner:
+    runs-on: self-hosted
+    steps:
+      - name: Check Runner Identity
+        run: |
+          echo "Runner test successful!"
+          echo "Runner Name: $RUNNER_NAME"
+          echo "Operating System: $RUNNER_OS"
+          echo "Machine: $(hostname)"
+          echo "Directory: $(pwd)"
